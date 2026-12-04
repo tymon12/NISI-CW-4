@@ -28,6 +28,10 @@ def wczytaj_dane(sciezka):
     wymagane_kolumny = {"czas (s)", "HR (bpm)"}
     if not wymagane_kolumny.issubset(df.columns):
         raise ValueError("Plik CSV musi zawierać kolumny 'czas (s)' oraz 'HR (bpm)'")
+
+    df["czas (s)"] = pd.to_numeric(df["czas (s)"], errors="coerce")
+    df["HR (bpm)"] = pd.to_numeric(df["HR (bpm)"], errors="coerce")
+    df["HR (bpm)"] = df["HR (bpm)"].where(df["HR (bpm)"].between(30, 220))
     return df
 
 
